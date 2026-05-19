@@ -1,0 +1,26 @@
+<div class="container mt-4">
+    <!-- Contenedor principal con altura fija -->
+    <div class="card text-bg-dark border-0 shadow-lg overflow-hidden custom-carousel">
+        <!-- Imagen de fondo configurada para cubrir todo el espacio -->
+        <img [src]="eventos[contador].img" class="card-img h-100 w-100 carousel-image" [alt]="eventos[contador].nombre">
+        
+        <!-- Capa superpuesta para el texto -->
+        <div class="card-img-overlay d-flex align-items-center p-0 overlay-gradient">
+            <!-- Botón Lateral Izquierdo -->
+            <button class="btn-nav btn-nav-left" (click)="anterior()" aria-label="Anterior">
+                <span class="fs-1">&lsaquo;</span>
+            </button>
+
+            <!-- Contenido Central -->
+            <div class="flex-grow-1 text-center p-5 carousel-body">
+                <h1 class="display-2 fw-bold carousel-title">{{eventos[contador].nombre}}</h1>
+                <p class="lead fs-4 carousel-text">{{eventos[contador].descripcion}}</p>
+            </div>
+
+            <!-- Botón Lateral Derecho -->
+            <button class="btn-nav btn-nav-right" (click)="siguiente()" aria-label="Siguiente">
+                <span class="fs-1">&rsaquo;</span>
+            </button>
+        </div>
+    </div>
+</div>
